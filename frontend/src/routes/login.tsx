@@ -69,6 +69,11 @@ function Login() {
 
   return (
     <AuthLayout>
+      <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 dark:bg-blue-950 dark:border-blue-800 p-3 text-sm text-blue-800 dark:text-blue-200">
+        <p className="font-semibold">Demo credentials</p>
+        <p>Email: <span className="font-mono">admin@miniamazon.com</span></p>
+        <p>Password: <span className="font-mono">admin123456</span></p>
+      </div>
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
