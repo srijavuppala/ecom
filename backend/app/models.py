@@ -2,6 +2,7 @@ import uuid
 from datetime import datetime, timezone
 from decimal import Decimal
 from enum import Enum
+from typing import Optional
 
 from pydantic import EmailStr
 from sqlalchemy import DateTime
@@ -54,7 +55,7 @@ class User(UserBase, table=True):
         sa_type=DateTime(timezone=True),  # type: ignore
     )
     items: list["Item"] = Relationship(back_populates="owner", cascade_delete=True)
-    cart: "Cart | None" = Relationship(back_populates="user", cascade_delete=True)
+    cart: Optional["Cart"] = Relationship(back_populates="user", cascade_delete=True)
     orders: list["Order"] = Relationship(back_populates="user", cascade_delete=True)
 
 

@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git clone:*)"
+      "Bash(git clone:*)",
+      "Bash(docker compose:*)",
+      "Bash(docker-compose up:*)"
     ]
   }
 }

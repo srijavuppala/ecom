@@ -15,15 +15,15 @@ import { Route as RecoverPasswordRouteImport } from './routes/recover-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
-import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
-import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
-import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
-import { Route as LayoutAdminProductsRouteImport } from './routes/_layout/admin.products'
 import { Route as LayoutShopRouteImport } from './routes/_layout/shop'
-import { Route as LayoutShopProductIdRouteImport } from './routes/_layout/shop.$productId'
-import { Route as LayoutCartRouteImport } from './routes/_layout/cart'
-import { Route as LayoutCheckoutRouteImport } from './routes/_layout/checkout'
+import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as LayoutOrdersRouteImport } from './routes/_layout/orders'
+import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
+import { Route as LayoutCheckoutRouteImport } from './routes/_layout/checkout'
+import { Route as LayoutCartRouteImport } from './routes/_layout/cart'
+import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
+import { Route as LayoutShopProductIdRouteImport } from './routes/_layout/shop.$productId'
+import { Route as LayoutAdminProductsRouteImport } from './routes/_layout/admin.products'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -54,44 +54,14 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LayoutRoute,
 } as any)
-const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => LayoutRoute,
-} as any)
-const LayoutItemsRoute = LayoutItemsRouteImport.update({
-  id: '/items',
-  path: '/items',
-  getParentRoute: () => LayoutRoute,
-} as any)
-const LayoutAdminRoute = LayoutAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => LayoutRoute,
-} as any)
-const LayoutAdminProductsRoute = LayoutAdminProductsRouteImport.update({
-  id: '/admin/products',
-  path: '/admin/products',
-  getParentRoute: () => LayoutRoute,
-} as any)
 const LayoutShopRoute = LayoutShopRouteImport.update({
   id: '/shop',
   path: '/shop',
   getParentRoute: () => LayoutRoute,
 } as any)
-const LayoutShopProductIdRoute = LayoutShopProductIdRouteImport.update({
-  id: '/shop/$productId',
-  path: '/shop/$productId',
-  getParentRoute: () => LayoutRoute,
-} as any)
-const LayoutCartRoute = LayoutCartRouteImport.update({
-  id: '/cart',
-  path: '/cart',
-  getParentRoute: () => LayoutRoute,
-} as any)
-const LayoutCheckoutRoute = LayoutCheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
+const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutOrdersRoute = LayoutOrdersRouteImport.update({
@@ -99,38 +69,68 @@ const LayoutOrdersRoute = LayoutOrdersRouteImport.update({
   path: '/orders',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutItemsRoute = LayoutItemsRouteImport.update({
+  id: '/items',
+  path: '/items',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutCheckoutRoute = LayoutCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutCartRoute = LayoutCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutAdminRoute = LayoutAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutShopProductIdRoute = LayoutShopProductIdRouteImport.update({
+  id: '/$productId',
+  path: '/$productId',
+  getParentRoute: () => LayoutShopRoute,
+} as any)
+const LayoutAdminProductsRoute = LayoutAdminProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => LayoutAdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof LayoutIndexRoute
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/admin': typeof LayoutAdminRoute
-  '/admin/products': typeof LayoutAdminProductsRoute
-  '/items': typeof LayoutItemsRoute
-  '/settings': typeof LayoutSettingsRoute
-  '/shop': typeof LayoutShopRoute
-  '/shop/$productId': typeof LayoutShopProductIdRoute
+  '/admin': typeof LayoutAdminRouteWithChildren
   '/cart': typeof LayoutCartRoute
   '/checkout': typeof LayoutCheckoutRoute
+  '/items': typeof LayoutItemsRoute
   '/orders': typeof LayoutOrdersRoute
-  '/': typeof LayoutIndexRoute
+  '/settings': typeof LayoutSettingsRoute
+  '/shop': typeof LayoutShopRouteWithChildren
+  '/admin/products': typeof LayoutAdminProductsRoute
+  '/shop/$productId': typeof LayoutShopProductIdRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/admin': typeof LayoutAdminRoute
-  '/admin/products': typeof LayoutAdminProductsRoute
-  '/items': typeof LayoutItemsRoute
-  '/settings': typeof LayoutSettingsRoute
-  '/shop': typeof LayoutShopRoute
-  '/shop/$productId': typeof LayoutShopProductIdRoute
+  '/admin': typeof LayoutAdminRouteWithChildren
   '/cart': typeof LayoutCartRoute
   '/checkout': typeof LayoutCheckoutRoute
+  '/items': typeof LayoutItemsRoute
   '/orders': typeof LayoutOrdersRoute
+  '/settings': typeof LayoutSettingsRoute
+  '/shop': typeof LayoutShopRouteWithChildren
   '/': typeof LayoutIndexRoute
+  '/admin/products': typeof LayoutAdminProductsRoute
+  '/shop/$productId': typeof LayoutShopProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -139,34 +139,34 @@ export interface FileRoutesById {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/_layout/admin': typeof LayoutAdminRoute
-  '/_layout/admin/products': typeof LayoutAdminProductsRoute
-  '/_layout/items': typeof LayoutItemsRoute
-  '/_layout/settings': typeof LayoutSettingsRoute
-  '/_layout/shop': typeof LayoutShopRoute
-  '/_layout/shop/$productId': typeof LayoutShopProductIdRoute
+  '/_layout/admin': typeof LayoutAdminRouteWithChildren
   '/_layout/cart': typeof LayoutCartRoute
   '/_layout/checkout': typeof LayoutCheckoutRoute
+  '/_layout/items': typeof LayoutItemsRoute
   '/_layout/orders': typeof LayoutOrdersRoute
+  '/_layout/settings': typeof LayoutSettingsRoute
+  '/_layout/shop': typeof LayoutShopRouteWithChildren
   '/_layout/': typeof LayoutIndexRoute
+  '/_layout/admin/products': typeof LayoutAdminProductsRoute
+  '/_layout/shop/$productId': typeof LayoutShopProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/login'
     | '/recover-password'
     | '/reset-password'
     | '/signup'
     | '/admin'
-    | '/admin/products'
-    | '/items'
-    | '/settings'
-    | '/shop'
-    | '/shop/$productId'
     | '/cart'
     | '/checkout'
+    | '/items'
     | '/orders'
-    | '/'
+    | '/settings'
+    | '/shop'
+    | '/admin/products'
+    | '/shop/$productId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -174,15 +174,15 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/admin'
-    | '/admin/products'
-    | '/items'
-    | '/settings'
-    | '/shop'
-    | '/shop/$productId'
     | '/cart'
     | '/checkout'
+    | '/items'
     | '/orders'
+    | '/settings'
+    | '/shop'
     | '/'
+    | '/admin/products'
+    | '/shop/$productId'
   id:
     | '__root__'
     | '/_layout'
@@ -191,15 +191,15 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/_layout/admin'
-    | '/_layout/admin/products'
-    | '/_layout/items'
-    | '/_layout/settings'
-    | '/_layout/shop'
-    | '/_layout/shop/$productId'
     | '/_layout/cart'
     | '/_layout/checkout'
+    | '/_layout/items'
     | '/_layout/orders'
+    | '/_layout/settings'
+    | '/_layout/shop'
     | '/_layout/'
+    | '/_layout/admin/products'
+    | '/_layout/shop/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -243,7 +243,7 @@ declare module '@tanstack/react-router' {
     '/_layout': {
       id: '/_layout'
       path: ''
-      fullPath: ''
+      fullPath: '/'
       preLoaderRoute: typeof LayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
@@ -254,34 +254,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/settings': {
-      id: '/_layout/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof LayoutSettingsRouteImport
-      parentRoute: typeof LayoutRoute
-    }
-    '/_layout/items': {
-      id: '/_layout/items'
-      path: '/items'
-      fullPath: '/items'
-      preLoaderRoute: typeof LayoutItemsRouteImport
-      parentRoute: typeof LayoutRoute
-    }
-    '/_layout/admin': {
-      id: '/_layout/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof LayoutAdminRouteImport
-      parentRoute: typeof LayoutRoute
-    }
-    '/_layout/admin/products': {
-      id: '/_layout/admin/products'
-      path: '/admin/products'
-      fullPath: '/admin/products'
-      preLoaderRoute: typeof LayoutAdminProductsRouteImport
-      parentRoute: typeof LayoutRoute
-    }
     '/_layout/shop': {
       id: '/_layout/shop'
       path: '/shop'
@@ -289,25 +261,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutShopRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/shop/$productId': {
-      id: '/_layout/shop/$productId'
-      path: '/shop/$productId'
-      fullPath: '/shop/$productId'
-      preLoaderRoute: typeof LayoutShopProductIdRouteImport
-      parentRoute: typeof LayoutRoute
-    }
-    '/_layout/cart': {
-      id: '/_layout/cart'
-      path: '/cart'
-      fullPath: '/cart'
-      preLoaderRoute: typeof LayoutCartRouteImport
-      parentRoute: typeof LayoutRoute
-    }
-    '/_layout/checkout': {
-      id: '/_layout/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof LayoutCheckoutRouteImport
+    '/_layout/settings': {
+      id: '/_layout/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof LayoutSettingsRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/orders': {
@@ -317,32 +275,94 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutOrdersRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/items': {
+      id: '/_layout/items'
+      path: '/items'
+      fullPath: '/items'
+      preLoaderRoute: typeof LayoutItemsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/checkout': {
+      id: '/_layout/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof LayoutCheckoutRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/cart': {
+      id: '/_layout/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof LayoutCartRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/admin': {
+      id: '/_layout/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof LayoutAdminRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/shop/$productId': {
+      id: '/_layout/shop/$productId'
+      path: '/$productId'
+      fullPath: '/shop/$productId'
+      preLoaderRoute: typeof LayoutShopProductIdRouteImport
+      parentRoute: typeof LayoutShopRoute
+    }
+    '/_layout/admin/products': {
+      id: '/_layout/admin/products'
+      path: '/products'
+      fullPath: '/admin/products'
+      preLoaderRoute: typeof LayoutAdminProductsRouteImport
+      parentRoute: typeof LayoutAdminRoute
+    }
   }
 }
 
-interface LayoutRouteChildren {
-  LayoutAdminRoute: typeof LayoutAdminRoute
+interface LayoutAdminRouteChildren {
   LayoutAdminProductsRoute: typeof LayoutAdminProductsRoute
-  LayoutItemsRoute: typeof LayoutItemsRoute
-  LayoutSettingsRoute: typeof LayoutSettingsRoute
-  LayoutShopRoute: typeof LayoutShopRoute
+}
+
+const LayoutAdminRouteChildren: LayoutAdminRouteChildren = {
+  LayoutAdminProductsRoute: LayoutAdminProductsRoute,
+}
+
+const LayoutAdminRouteWithChildren = LayoutAdminRoute._addFileChildren(
+  LayoutAdminRouteChildren,
+)
+
+interface LayoutShopRouteChildren {
   LayoutShopProductIdRoute: typeof LayoutShopProductIdRoute
+}
+
+const LayoutShopRouteChildren: LayoutShopRouteChildren = {
+  LayoutShopProductIdRoute: LayoutShopProductIdRoute,
+}
+
+const LayoutShopRouteWithChildren = LayoutShopRoute._addFileChildren(
+  LayoutShopRouteChildren,
+)
+
+interface LayoutRouteChildren {
+  LayoutAdminRoute: typeof LayoutAdminRouteWithChildren
   LayoutCartRoute: typeof LayoutCartRoute
   LayoutCheckoutRoute: typeof LayoutCheckoutRoute
+  LayoutItemsRoute: typeof LayoutItemsRoute
   LayoutOrdersRoute: typeof LayoutOrdersRoute
+  LayoutSettingsRoute: typeof LayoutSettingsRoute
+  LayoutShopRoute: typeof LayoutShopRouteWithChildren
   LayoutIndexRoute: typeof LayoutIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
-  LayoutAdminRoute: LayoutAdminRoute,
-  LayoutAdminProductsRoute: LayoutAdminProductsRoute,
-  LayoutItemsRoute: LayoutItemsRoute,
-  LayoutSettingsRoute: LayoutSettingsRoute,
-  LayoutShopRoute: LayoutShopRoute,
-  LayoutShopProductIdRoute: LayoutShopProductIdRoute,
+  LayoutAdminRoute: LayoutAdminRouteWithChildren,
   LayoutCartRoute: LayoutCartRoute,
   LayoutCheckoutRoute: LayoutCheckoutRoute,
+  LayoutItemsRoute: LayoutItemsRoute,
   LayoutOrdersRoute: LayoutOrdersRoute,
+  LayoutSettingsRoute: LayoutSettingsRoute,
+  LayoutShopRoute: LayoutShopRouteWithChildren,
   LayoutIndexRoute: LayoutIndexRoute,
 }
 

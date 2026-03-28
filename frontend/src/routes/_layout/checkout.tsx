@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router"
+import { createFileRoute, Link } from "@tanstack/react-router"
 import { CheckCircle, CreditCard, ArrowLeft } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -16,9 +16,8 @@ export const Route = createFileRoute("/_layout/checkout")({
 })
 
 function CheckoutPage() {
-  const { cart, total, itemCount } = useCart()
+  const { cart, total } = useCart()
   const { showErrorToast } = useCustomToast()
-  const navigate = useNavigate()
   const qc = useQueryClient()
   const [ordered, setOrdered] = useState(false)
   const [orderId, setOrderId] = useState<string | null>(null)

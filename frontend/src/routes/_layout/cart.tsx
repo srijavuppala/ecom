@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router"
-import { ShoppingCart, Trash2, Plus, Minus, ArrowRight, Package } from "lucide-react"
+import { ShoppingCart, Trash2, Plus, Minus, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"

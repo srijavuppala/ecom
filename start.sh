@@ -17,8 +17,11 @@ if [ ! -f .env ]; then
     echo "📋 Created .env from template. Edit it before production use."
 fi
 
-echo "🏗️  Building and starting services..."
-docker compose up --build -d
+echo "🏗️  Building images..."
+docker-compose build
+
+echo "🚀 Starting services..."
+docker-compose up -d
 
 echo ""
 echo "✅ MiniAmazon is starting up!"
@@ -32,5 +35,5 @@ echo "🔑 Default admin credentials:"
 echo "   Email:    admin@miniamazon.com"
 echo "   Password: admin123456"
 echo ""
-echo "Run 'docker compose logs -f backend' to see backend logs"
-echo "Run 'docker compose down' to stop"
+echo "Run 'docker-compose logs -f backend' to see backend logs"
+echo "Run 'docker-compose down' to stop"

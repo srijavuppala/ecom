@@ -1,4 +1,4 @@
-import { Briefcase, Home, ShoppingCart, Package, ClipboardList, LayoutDashboard, Users } from "lucide-react"
+import { Home, ShoppingCart, Package, ClipboardList, LayoutDashboard, Users } from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
